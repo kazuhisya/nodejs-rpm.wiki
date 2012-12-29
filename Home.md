@@ -28,4 +28,4 @@ when you try to build on el5, must enable the EPEL repository.
     # yum install rpm-build rpmdevtools openssl-devel zlib-devel python26
     # cp node-js.centos5.configure.patch ~/rpmbuild/SOURCES/
     # rpmbuild -ba nodejs.spec
-    # yum install ~/rpmbuild/RPMS/x86_64/nodejs-0.8.XX-1.x86_64.rpm --nogpgcheck
+    # yum install ~/rpmbuild/RPMS/x86_64/nodejs-0.X.X-X.x86_64.rpm --nogpgcheck
