@@ -16,7 +16,7 @@ However, Fedora15 or later work. maybe.
     # rpmdev-setuptree
     # spectool -g -R nodejs.spec
     # rpmbuild -ba nodejs.spec
-    # yum install ~/rpmbuild/RPMS/x86_64/nodejs-0.8.XX-1.x86_64.rpm --nogpgcheck
+    # yum install ~/rpmbuild/RPMS/x86_64/nodejs-0.X.X-X.el6.x86_64.rpm --nogpgcheck
 
 #### RHEL/CentOS/SL/OL 5
 
