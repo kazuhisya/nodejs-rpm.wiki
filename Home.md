@@ -23,9 +23,9 @@ However, Fedora15 or later work. maybe.
 when you try to build on el5, must enable the EPEL repository.
 
     # rpm -ivh http://dl.fedoraproject.org/pub/epel/5/x86_64/epel-release-5-4.noarch.rpm
+    # yum install rpm-build rpmdevtools openssl-devel zlib-devel python26
     # rpmdev-setuptree
     # spectool -g -R nodejs.spec
-    # yum install rpm-build rpmdevtools openssl-devel zlib-devel python26
     # cp node-js.centos5.configure.patch ~/rpmbuild/SOURCES/
     # rpmbuild -ba nodejs.spec
     # yum install ~/rpmbuild/RPMS/x86_64/nodejs-0.X.X-X.x86_64.rpm --nogpgcheck
