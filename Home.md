@@ -22,8 +22,6 @@ However, Fedora15 or later work. maybe.
 
 when you try to build on el5, must enable the EPEL repository.
 
-note: for node v0.8.18 I had to recreate the node dist tar to change the root directory from node-v0.8.18-linux-x64 to node-v0.8.18 in order for the rpm to build.
-
     # sudo rpm -ivh http://dl.fedoraproject.org/pub/epel/5/x86_64/epel-release-5-4.noarch.rpm
     # sudo yum install rpm-build rpmdevtools openssl-devel zlib-devel python26
     # mkdir ~/rpmbuild
