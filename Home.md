@@ -31,4 +31,4 @@ when you try to build on el5, must enable the EPEL repository.
     # spectool -g -R SPECS/nodejs.spec
     # cp <git repo dir>/node-js.centos5.configure.patch ./SOURCES/.
     # rpmbuild --clean -ba ./SPECS/nodejs.spec
-    # yum install ~/rpmbuild/RPMS/x86_64/nodejs-0.X.X-X.x86_64.rpm --nogpgcheck
+    # sudo yum install ~/rpmbuild/RPMS/x86_64/nodejs-0.X.X-X.x86_64.rpm --nogpgcheck
