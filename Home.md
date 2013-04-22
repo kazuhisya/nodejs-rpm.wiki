@@ -15,7 +15,7 @@ However, Fedora15 or later work. maybe.
     $ sudo yum install rpm-build rpmdevtools openssl-devel zlib-devel redhat-rpm-config
     $ rpmdev-setuptree
     $ cp <git repo dir>/nodejs.spec ~/rpmbuild/SPECS/
-    $ cp <git repo dir>/*.patch ~/rpmbuild//SOURCES/
+    $ cp <git repo dir>/*.patch ~/rpmbuild/SOURCES/
     $ spectool -g -R ~/rpmbuild/SPECS/nodejs.spec
     $ rpmbuild --clean -ba ~/rpmbuild/SPECS/nodejs.spec
     $ sudo yum install ~/rpmbuild/RPMS/x86_64/nodejs-X.X.X-X.el6.x86_64.rpm --nogpgcheck
