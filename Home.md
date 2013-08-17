@@ -12,7 +12,7 @@ However, Fedora15 or later work. maybe.
 
 #### RHEL/CentOS/SL/OL 6
 
-    $ sudo yum install rpm-build rpmdevtools openssl-devel zlib-devel redhat-rpm-config gcc gcc-c++ make libstdc++-devel
+    $ sudo yum install -y rpm-build rpmdevtools openssl-devel zlib-devel redhat-rpm-config gcc gcc-c++ make libstdc++-devel
     $ rpmdev-setuptree
     $ cp <git repo dir>/nodejs.spec ~/rpmbuild/SPECS/
     $ cp <git repo dir>/*.patch ~/rpmbuild/SOURCES/
