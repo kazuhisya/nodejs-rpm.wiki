@@ -18,7 +18,7 @@ However, Fedora15 or later work. maybe.
     $ cp <git repo dir>/*.patch ~/rpmbuild/SOURCES/
     $ spectool -g -R ~/rpmbuild/SPECS/nodejs.spec
     $ rpmbuild --clean -ba ~/rpmbuild/SPECS/nodejs.spec
-    $ sudo yum install ~/rpmbuild/RPMS/x86_64/nodejs-X.X.X-X.el6.x86_64.rpm --nogpgcheck
+    $ sudo yum install ~/rpmbuild/RPMS/x86_64/nodejs-X.X.X-X.el6.x86_64.rpm ~/rpmbuild/RPMS/x86_64/nodejs-npm-X.X.X-X.el6.x86_64.rpm --nogpgcheck
 
 #### RHEL/CentOS/SL/OL 5
 
@@ -33,4 +33,4 @@ when you try to build on el5, must enable the EPEL repository.
     $ cp <git repo dir>/*.patch ~/rpmbuild/SOURCES/
     $ spectool -g -R ~/rpmbuild/SPECS/nodejs.spec
     $ rpmbuild --clean -ba ~/rpmbuild/SPECS/nodejs.spec
-    $ sudo yum install ~/rpmbuild/RPMS/x86_64/nodejs-X.X.X-X.x86_64.rpm --nogpgcheck
+    $ sudo yum install ~/rpmbuild/RPMS/x86_64/nodejs-X.X.X-X.x86_64.rpm ~/rpmbuild/RPMS/x86_64/nodejs-npm-X.X.X-X.x86_64.rpm --nogpgcheck
