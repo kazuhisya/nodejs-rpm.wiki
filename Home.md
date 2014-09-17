@@ -1,36 +1,41 @@
-# How to install
+#  node.js RPM spec
+* node.js rpm spec : https://github.com/kazuhisya/nodejs-rpm
+* node.js source   : http://nodejs.org/dist/
 
-### Distro support
+
+# Building the RPM
+
+## Distro support
 
 Tested working (as sane as I could test for) on:
 
-* RHEL 6 x86_64
-* CentOS 5 x86_64
-* Fedora 17 x86_64
-*  This spec is tested under el6 and el5 only.
-However, Fedora15 or later work. maybe.
+* RHEL/CentOS 7 x86_64
+* RHEL/CentOS/SL/OL 6 x86_64
+* RHEL/CentOS/SL/OL 5 x86_64
+* Fedora 19 x86_64
+    * This spec is tested under el7, el6 and el5 only.
+    * However, Fedora15 or later work. maybe.
+    * when you try to build on el5, must enable the EPEL repository.
 
-#### RHEL/CentOS/SL/OL 6
 
-    $ sudo yum install -y rpm-build rpmdevtools openssl-devel zlib-devel redhat-rpm-config gcc gcc-c++ make libstdc++-devel
-    $ rpmdev-setuptree
-    $ cp <git repo dir>/nodejs.spec ~/rpmbuild/SPECS/
-    $ cp <git repo dir>/*.patch ~/rpmbuild/SOURCES/
-    $ spectool -g -R ~/rpmbuild/SPECS/nodejs.spec
-    $ rpmbuild --clean -ba ~/rpmbuild/SPECS/nodejs.spec
-    $ sudo yum install ~/rpmbuild/RPMS/x86_64/nodejs-X.X.X-X.el6.x86_64.rpm ~/rpmbuild/RPMS/x86_64/nodejs-npm-X.X.X-X.el6.x86_64.rpm --nogpgcheck
+setting up:
 
-#### RHEL/CentOS/SL/OL 5
+```bash
+$ sudo yum install -y yum-utils rpmdevtools make
+```
 
-when you try to build on el5, must enable the EPEL repository.
+git clone and make:
 
-    $ sudo rpm -ivh http://dl.fedoraproject.org/pub/epel/5/x86_64/epel-release-5-4.noarch.rpm
-    $ sudo yum install -y rpm-build rpmdevtools openssl-devel zlib-devel python26 gcc gcc-c++ make libstdc++-devel
-    $ mkdir ~/rpmbuild
-    $ cd ~/rpmbuild
-    $ rpmdev-setuptree
-    $ cp <git repo dir>/nodejs.spec ~/rpmbuild/SPECS/
-    $ cp <git repo dir>/*.patch ~/rpmbuild/SOURCES/
-    $ spectool -g -R ~/rpmbuild/SPECS/nodejs.spec
-    $ rpmbuild --clean -ba ~/rpmbuild/SPECS/nodejs.spec
-    $ sudo yum install ~/rpmbuild/RPMS/x86_64/nodejs-X.X.X-X.x86_64.rpm ~/rpmbuild/RPMS/x86_64/nodejs-npm-X.X.X-X.x86_64.rpm --nogpgcheck
+```bash
+$ git clone https://github.com/kazuhisya/nodejs-rpm.git
+$ cd nodejs-rpm
+$ sudo yum-builddep ./nodejs.spec
+$ make rpm
+```
+
+install package:
+
+```bash
+$ cd ./dist/RPMS/x86_64/
+$ sudo yum install ./nodejs-X.X.X-X.el6.x86_64.rpm ./nodejs-npm-X.X.X-X.el6.x86_64.rpm --nogpgcheck
+```
